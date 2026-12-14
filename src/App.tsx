@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, createHashRouter, RouterProvider } from 'react-router'
 import { Tooltip } from 'radix-ui'
 import { PreferencesProvider } from '@/providers/PreferencesProvider'
 import { LibraryProvider } from '@/providers/LibraryProvider'
@@ -21,7 +21,10 @@ const FoundationsPage = lazy(() => import('@/pages/FoundationsPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
-const router = createBrowserRouter([
+// Static hosts without SPA rewrites (e.g. a preview build) can opt into hash routing.
+const createRouter = import.meta.env.VITE_ROUTER === 'hash' ? createHashRouter : createBrowserRouter
+
+const router = createRouter([
   {
     element: <AppShell />,
     errorElement: <RouteError />,

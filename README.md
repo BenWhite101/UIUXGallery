@@ -67,6 +67,8 @@ npm run preview    # serve the production build locally
 
 Because routing is client-side, a static host must rewrite unknown paths to
 `index.html` (for example a `_redirects` rule on Netlify or `rewrites` on Vercel).
+For a host without rewrites, `npm run build:static` builds into `dist-static/`
+with hash routing (`#/components/…`) and relative asset paths.
 
 ## Project structure
 
