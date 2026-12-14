@@ -1,0 +1,226 @@
+/*
+ * Atlas design tokens.
+ * ---------------------------------------------------------------------------
+ * The single source of truth for colour, type, radius, elevation and motion.
+ * Components only ever reference semantic tokens (e.g. --surface, --fg-muted),
+ * never raw palette values, so themes and accents can change without touching
+ * component code. Tailwind utilities are mapped to these in index.css.
+ */
+
+:root {
+  /* Typography */
+  --font-family-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --sidebar-width-collapsed: 64px;
+  --topbar-height: 56px;
+}
+
+/* ---------- Light theme (default) ---------- */
+:root,
+[data-theme='light'] {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f3f3f0;
+  --surface-3: #ebebe7;
+  --overlay: rgb(20 20 18 / 0.32);
+  --border: #e6e5e0;
+  --border-strong: #d4d2cb;
+  --fg: #17171a;
+  --fg-muted: #5d5b57;
+  --fg-subtle: #75736e;
+  --fg-inverse: #fafaf9;
+  --canvas-dot: #dcdad4;
+
+  --success: #13795b;
+  --success-fg: #ffffff;
+  --success-soft: #e3f4ec;
+  --warning: #9a5b00;
+  --warning-soft: #fbf0d9;
+  --danger: #c4302b;
+  --danger-fg: #ffffff;
+  --danger-soft: #fbe7e5;
+  --info: #2556c9;
+  --info-soft: #e5ecfb;
+
+  --shadow-xs: 0 1px 1px rgb(20 20 18 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(20 20 18 / 0.06), 0 1px 1px rgb(20 20 18 / 0.03);
+  --shadow-md: 0 4px 12px -2px rgb(20 20 18 / 0.08), 0 2px 4px -2px rgb(20 20 18 / 0.05);
+  --shadow-lg: 0 12px 32px -8px rgb(20 20 18 / 0.14), 0 4px 8px -4px rgb(20 20 18 / 0.06);
+  --shadow-xl: 0 24px 64px -16px rgb(20 20 18 / 0.22), 0 8px 16px -8px rgb(20 20 18 / 0.08);
+
+  /* Accent: Ember (default) */
+  --accent: #c9441a;
+  --accent-hover: #b23a14;
+  --accent-fg: #ffffff;
+  --accent-soft: #fbe9e2;
+  --accent-text: #b23a14;
+  --ring: #e0663e;
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme='dark'] {
+  --bg: #0c0c0e;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --surface-3: #232328;
+  --overlay: rgb(0 0 0 / 0.6);
+  --border: #26262b;
+  --border-strong: #35353c;
+  --fg: #ececee;
+  --fg-muted: #a3a3aa;
+  --fg-subtle: #7f7f88;
+  --fg-inverse: #17171a;
+  --canvas-dot: #24242a;
+
+  --success: #3ccb9f;
+  --success-fg: #0c0c0e;
+  --success-soft: #0f2a22;
+  --warning: #f1b44c;
+  --warning-soft: #2c2210;
+  --danger: #ff7b72;
+  --danger-fg: #0c0c0e;
+  --danger-soft: #331716;
+  --info: #7c9bff;
+  --info-soft: #161d33;
+
+  --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.03);
+  --shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.03);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-xl: 0 28px 72px -16px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.05);
+
+  --accent: #ff7a4d;
+  --accent-hover: #ff9166;
+  --accent-fg: #17171a;
+  --accent-soft: #3a1d12;
+  --accent-text: #ff8a61;
+  --ring: #ff8a61;
+}
+
+/* ---------- Accent palettes ---------- */
+[data-accent='cobalt'],
+[data-accent='cobalt'] [data-theme] {
+  --accent: #2b54e0;
+  --accent-hover: #2246c4;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6ecfd;
+  --accent-text: #2246c4;
+  --ring: #4c71f0;
+}
+[data-theme='dark'][data-accent='cobalt'],
+[data-theme='dark'] [data-accent='cobalt'],
+[data-accent='cobalt'] [data-theme='dark'] {
+  --accent: #7c9bff;
+  --accent-hover: #98b0ff;
+  --accent-fg: #0c0c0e;
+  --accent-soft: #18213f;
+  --accent-text: #8fa9ff;
+  --ring: #8fa9ff;
+}
+
+[data-accent='jade'],
+[data-accent='jade'] [data-theme] {
+  --accent: #0f7a5f;
+  --accent-hover: #0b664f;
+  --accent-fg: #ffffff;
+  --accent-soft: #e0f3ec;
+  --accent-text: #0b664f;
+  --ring: #1d9c7b;
+}
+[data-theme='dark'][data-accent='jade'],
+[data-theme='dark'] [data-accent='jade'],
+[data-accent='jade'] [data-theme='dark'] {
+  --accent: #3ccb9f;
+  --accent-hover: #5ad8b1;
+  --accent-fg: #0c0c0e;
+  --accent-soft: #10302a;
+  --accent-text: #4fd6ad;
+  --ring: #4fd6ad;
+}
+
+[data-accent='violet'],
+[data-accent='violet'] [data-theme] {
+  --accent: #6a42e0;
+  --accent-hover: #5933c9;
+  --accent-fg: #ffffff;
+  --accent-soft: #eee9fd;
+  --accent-text: #5933c9;
+  --ring: #8463ee;
+}
+[data-theme='dark'][data-accent='violet'],
+[data-theme='dark'] [data-accent='violet'],
+[data-accent='violet'] [data-theme='dark'] {
+  --accent: #a28bff;
+  --accent-hover: #b6a3ff;
+  --accent-fg: #0c0c0e;
+  --accent-soft: #241c42;
+  --accent-text: #b09cff;
+  --ring: #b09cff;
+}
+
+[data-accent='graphite'],
+[data-accent='graphite'] [data-theme] {
+  --accent: #27272a;
+  --accent-hover: #3a3a3f;
+  --accent-fg: #ffffff;
+  --accent-soft: #ececec;
+  --accent-text: #27272a;
+  --ring: #52525b;
+}
+[data-theme='dark'][data-accent='graphite'],
+[data-theme='dark'] [data-accent='graphite'],
+[data-accent='graphite'] [data-theme='dark'] {
+  --accent: #ececee;
+  --accent-hover: #ffffff;
+  --accent-fg: #0c0c0e;
+  --accent-soft: #2a2a2f;
+  --accent-text: #ececee;
+  --ring: #a3a3aa;
+}
+
+/* ---------- Code syntax palette ---------- */
+:root,
+[data-theme='light'] {
+  --code-bg: #fbfbfa;
+  --code-keyword: #a3236b;
+  --code-string: #18794e;
+  --code-comment: #8a8780;
+  --code-number: #b5480f;
+  --code-tag: #1f5fbf;
+  --code-attr: #7a4fc4;
+  --code-type: #0e7490;
+  --code-fn: #6d4ba8;
+  --code-punct: #6b6964;
+}
+[data-theme='dark'] {
+  --code-bg: #101012;
+  --code-keyword: #f38ab9;
+  --code-string: #7ed7a4;
+  --code-comment: #6e6e78;
+  --code-number: #ffab70;
+  --code-tag: #7cb1ff;
+  --code-attr: #c3a6ff;
+  --code-type: #67d4e8;
+  --code-fn: #d2b8ff;
+  --code-punct: #9a9aa3;
+}

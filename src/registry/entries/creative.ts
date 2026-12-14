@@ -1,0 +1,241 @@
+import { defineComponent } from '@/registry/define'
+import type { MagneticButtonProps } from '@/demos/creative/MagneticButton'
+import type { DynamicIslandProps } from '@/demos/creative/DynamicIsland'
+import type { ExpandingCardsProps } from '@/demos/creative/ExpandingCards'
+import type { AnimatedTextProps } from '@/demos/creative/AnimatedText'
+import type { ReorderListProps } from '@/demos/creative/ReorderList'
+import type { CreativeLoadersProps } from '@/demos/creative/CreativeLoaders'
+import type { TiltCardProps } from '@/demos/creative/TiltCard'
+
+const motionNote = 'Animation is disabled when prefers-reduced-motion is set or Motion is set to Reduced in Settings.'
+
+export const creativeEntries = [
+  defineComponent<MagneticButtonProps>({
+    id: 'magnetic-button',
+    name: 'Magnetic Buttons',
+    componentName: 'MagneticButton',
+    description: 'Buttons that lean gently towards the pointer, adding physicality without moving the target out of reach.',
+    category: 'creative',
+    tags: ['cursor', 'spring', 'micro-interaction', 'hover'],
+    complexity: 'intermediate',
+    interactions: ['cursor', 'hover'],
+    addedAt: '2026-12-08',
+    popularity: 86,
+    featured: true,
+    load: () => import('@/demos/creative/MagneticButton'),
+    source: () => import('@/demos/creative/MagneticButton?raw'),
+    defaultProps: { strength: 14, radius: 40, stiffness: 220 },
+    controls: [
+      { key: 'strength', label: 'Strength', type: 'range', min: 0, max: 40, unit: 'px' },
+      { key: 'radius', label: 'Attraction radius', type: 'range', min: 0, max: 100, unit: 'px' },
+      { key: 'stiffness', label: 'Spring stiffness', type: 'range', min: 60, max: 600, step: 20 },
+    ],
+    variants: [
+      { name: 'Subtle', props: { strength: 8, radius: 24 } },
+      { name: 'Playful', props: { strength: 28, radius: 70, stiffness: 140 } },
+    ],
+    usage: [{ title: 'Wrap any control', code: `<Magnetic strength={14} radius={40}>\n  <Button>Start a project</Button>\n</Magnetic>` }],
+    bestPractices: [
+      'Cap travel to a fraction of the button size so the click target stays where people expect.',
+      'Apply to a few hero actions, not every button.',
+      'Skip the effect for touch input; it has no hover to respond to.',
+    ],
+    accessibility: {
+      notes: [motionNote, 'Mouse-only: pointerType is checked so touch and pen behave normally.', 'Icon-only buttons have aria-labels.'],
+      keyboard: [{ keys: 'Tab / Enter', action: 'Buttons behave as standard buttons' }],
+    },
+    related: ['tilt-card', 'button'],
+  }),
+
+  defineComponent<DynamicIslandProps>({
+    id: 'dynamic-island',
+    name: 'Dynamic Island',
+    componentName: 'DynamicIsland',
+    description: 'A single morphing status surface that expands for calls, timers and media, then settles back.',
+    category: 'creative',
+    tags: ['morphing', 'status', 'layout animation', 'notification'],
+    complexity: 'advanced',
+    interactions: ['click'],
+    addedAt: '2026-12-10',
+    popularity: 95,
+    featured: true,
+    load: () => import('@/demos/creative/DynamicIsland'),
+    source: () => import('@/demos/creative/DynamicIsland?raw'),
+    defaultProps: { mode: 'call', autoplay: false },
+    cardProps: { mode: 'music' },
+    controls: [
+      { key: 'mode', label: 'Activity', type: 'select', options: ['idle', 'timer', 'call', 'music', 'charging'] },
+      { key: 'autoplay', label: 'Cycle automatically', type: 'boolean' },
+    ],
+    usage: [{ title: 'Drive it from app state', code: `<DynamicIsland mode={call ? 'call' : timer ? 'timer' : 'idle'} />` }],
+    bestPractices: [
+      'Morph one container instead of stacking popups; continuity helps people track what changed.',
+      'Keep the collapsed state glanceable: one icon, one value.',
+      'Offer the primary action (end call, pause) directly in the expanded state.',
+    ],
+    accessibility: {
+      notes: [motionNote, 'The surface is a polite live region so activity changes are announced.', 'All controls inside are labelled buttons.'],
+      aria: ['role="status"', 'aria-live="polite"', 'aria-pressed'],
+    },
+    related: ['toast-stack', 'expanding-cards'],
+  }),
+
+  defineComponent<ExpandingCardsProps>({
+    id: 'expanding-cards',
+    name: 'Expanding Cards',
+    componentName: 'ExpandingCards',
+    description: 'Shared-element transitions: a card grows into its detail view while image and title morph in place.',
+    category: 'creative',
+    tags: ['shared element', 'layoutId', 'detail view', 'transition'],
+    complexity: 'advanced',
+    interactions: ['click', 'keyboard'],
+    addedAt: '2026-11-29',
+    popularity: 84,
+    featured: true,
+    load: () => import('@/demos/creative/ExpandingCards'),
+    source: () => import('@/demos/creative/ExpandingCards?raw'),
+    defaultProps: { bounce: 0.18, duration: 0.5 },
+    controls: [
+      { key: 'bounce', label: 'Bounce', type: 'range', min: 0, max: 0.5, step: 0.02 },
+      { key: 'duration', label: 'Duration', type: 'range', min: 0.2, max: 1.2, step: 0.05, unit: 's' },
+    ],
+    preview: { height: 480, cardScale: 0.7 },
+    usage: [{ title: 'Share a layoutId', code: `<motion.div layoutId={\`card-\${id}\`}>…</motion.div>\n{open && <motion.div layoutId={\`card-\${id}\`}>…</motion.div>}` }],
+    bestPractices: [
+      'Morph only elements that exist in both states, such as image and title, and fade the rest.',
+      'Keep the transition under 500ms; longer feels sluggish on repeat use.',
+      'Always provide a visible close control and Esc to dismiss.',
+    ],
+    accessibility: {
+      notes: [motionNote, 'Expanded view is a labelled dialog; focus moves to Close and Esc dismisses.', 'Cards are buttons with descriptive labels.'],
+      keyboard: [
+        { keys: 'Enter / Space', action: 'Open a card' },
+        { keys: 'Esc', action: 'Close the expanded card' },
+      ],
+      aria: ['role="dialog"', 'aria-modal'],
+    },
+    related: ['dynamic-island', 'product-card'],
+  }),
+
+  defineComponent<AnimatedTextProps>({
+    id: 'animated-text',
+    name: 'Animated Typography',
+    componentName: 'AnimatedText',
+    description: 'Word-by-word reveals, blur-ins and a decoding scramble for headline moments.',
+    category: 'creative',
+    tags: ['typography', 'text', 'reveal', 'headline'],
+    complexity: 'basic',
+    interactions: ['click'],
+    addedAt: '2026-11-12',
+    popularity: 70,
+    playground: true,
+    load: () => import('@/demos/creative/AnimatedText'),
+    source: () => import('@/demos/creative/AnimatedText?raw'),
+    defaultProps: { text: 'Design is how it works.', effect: 'rise', stagger: 60 },
+    controls: [
+      { key: 'text', label: 'Text', type: 'text' },
+      { key: 'effect', label: 'Effect', type: 'select', options: ['rise', 'blur', 'scramble'] },
+      { key: 'stagger', label: 'Stagger', type: 'range', min: 0, max: 200, step: 10, unit: 'ms' },
+    ],
+    variants: [
+      { name: 'Rise', props: { effect: 'rise' } },
+      { name: 'Blur in', props: { effect: 'blur' } },
+      { name: 'Scramble', props: { effect: 'scramble', text: 'ACCESS GRANTED' } },
+    ],
+    usage: [{ title: 'Headline', code: `<AnimatedText text="Design is how it works." effect="rise" />` }],
+    bestPractices: [
+      'Animate once, on arrival. Looping text is distracting and hard to read.',
+      'Use for short headlines only; body copy should never wait to be read.',
+    ],
+    accessibility: {
+      notes: [motionNote, 'The complete sentence is exposed via aria-label; animated fragments are aria-hidden.'],
+      aria: ['aria-label', 'aria-hidden'],
+    },
+  }),
+
+  defineComponent<ReorderListProps>({
+    id: 'reorder-list',
+    name: 'Drag to Reorder',
+    componentName: 'ReorderList',
+    description: 'Drag-and-drop prioritisation with handles, keyboard-friendly move buttons and live announcements.',
+    category: 'creative',
+    tags: ['drag and drop', 'sortable', 'list', 'priority'],
+    complexity: 'intermediate',
+    interactions: ['drag', 'keyboard'],
+    addedAt: '2026-10-30',
+    popularity: 81,
+    load: () => import('@/demos/creative/ReorderList'),
+    source: () => import('@/demos/creative/ReorderList?raw'),
+    defaultProps: { showHandles: true, density: 'comfortable' },
+    controls: [
+      { key: 'showHandles', label: 'Drag handles', type: 'boolean' },
+      { key: 'density', label: 'Density', type: 'select', options: ['comfortable', 'compact'] },
+    ],
+    preview: { cardScale: 0.8 },
+    usage: [{ title: 'With motion Reorder', code: `<Reorder.Group axis="y" values={items} onReorder={setItems}>\n  {items.map((item) => <Reorder.Item key={item.id} value={item}>…</Reorder.Item>)}\n</Reorder.Group>` }],
+    bestPractices: [
+      'Show a handle when rows contain other interactive elements, so dragging is intentional.',
+      'Lift the dragged item with shadow and scale so it reads as “picked up”.',
+      'Always provide a non-drag alternative (WCAG 2.5.7).',
+    ],
+    accessibility: {
+      notes: ['Up/down buttons give a single-pointer, keyboard-operable alternative to dragging.', 'Each move is announced through an assertive live region.', 'Disabled move buttons at list edges prevent no-op actions.'],
+      keyboard: [{ keys: 'Tab → Enter', action: 'Use Move up / Move down on a row' }],
+      aria: ['aria-live="assertive"'],
+    },
+    related: ['kanban-board'],
+  }),
+
+  defineComponent<CreativeLoadersProps>({
+    id: 'creative-loaders',
+    name: 'Creative Loaders',
+    componentName: 'CreativeLoaders',
+    description: 'Four calm loading indicators: orbit, wave grid, bounce and an indeterminate bar.',
+    category: 'creative',
+    tags: ['loading', 'spinner', 'progress', 'animation'],
+    complexity: 'basic',
+    interactions: [],
+    addedAt: '2026-10-08',
+    popularity: 63,
+    load: () => import('@/demos/creative/CreativeLoaders'),
+    source: () => import('@/demos/creative/CreativeLoaders?raw'),
+    defaultProps: { speed: 1.2, size: 40 },
+    controls: [
+      { key: 'speed', label: 'Cycle', type: 'range', min: 0.4, max: 3, step: 0.1, unit: 's' },
+      { key: 'size', label: 'Size', type: 'range', min: 24, max: 64, unit: 'px' },
+    ],
+    usage: [{ title: 'As a status', code: `<div role="status" aria-label="Loading results">\n  <Orbit />\n</div>` }],
+    bestPractices: [
+      'Use a loader only after ~300ms, otherwise it flashes.',
+      'For waits longer than a few seconds, prefer determinate progress or skeletons.',
+    ],
+    accessibility: { notes: [motionNote, 'Each loader is role="status" with an accessible label.'], aria: ['role="status"', 'aria-label'] },
+    related: ['skeleton-loader', 'progress-indicators'],
+  }),
+
+  defineComponent<TiltCardProps>({
+    id: 'tilt-card',
+    name: 'Spatial Tilt Card',
+    componentName: 'TiltCard',
+    description: 'A cursor-responsive card with 3D tilt, layered depth and a soft spotlight.',
+    category: 'creative',
+    tags: ['3d', 'depth', 'parallax', 'cursor', 'spatial'],
+    complexity: 'intermediate',
+    interactions: ['cursor', 'hover'],
+    addedAt: '2026-12-12',
+    popularity: 77,
+    load: () => import('@/demos/creative/TiltCard'),
+    source: () => import('@/demos/creative/TiltCard?raw'),
+    defaultProps: { maxTilt: 10, glare: true, depth: 40 },
+    controls: [
+      { key: 'maxTilt', label: 'Max tilt', type: 'range', min: 0, max: 25, unit: '°' },
+      { key: 'depth', label: 'Layer depth', type: 'range', min: 0, max: 100, unit: 'px' },
+      { key: 'glare', label: 'Spotlight', type: 'boolean' },
+    ],
+    preview: { cardScale: 0.75 },
+    usage: [{ title: 'Basic', code: `<TiltCard maxTilt={10} glare />` }],
+    bestPractices: ['Keep tilt below ~12° so text stays legible.', 'Use depth to separate content layers, not as decoration.'],
+    accessibility: { notes: [motionNote, 'Purely presentational movement; content is static text.'] },
+    related: ['magnetic-button', 'product-card'],
+  }),
+]
