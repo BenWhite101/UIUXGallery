@@ -1,0 +1,14 @@
+# Netlify must build the app and publish the compiled output in dist/.
+# Publishing the repository root serves raw source (src/main.tsx), which
+# browsers refuse to run, leaving a blank page.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
