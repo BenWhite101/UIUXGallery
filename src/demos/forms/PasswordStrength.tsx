@@ -76,7 +76,7 @@ export default function PasswordStrength({ minLength = 10, showRules = true }: P
         <ul id={`${id}-rules`} className="mt-3 flex flex-col gap-1.5">
           {rules.map((rule) => (
             <li key={rule.label} className={cn('flex items-center gap-2 text-xs transition-colors', rule.ok ? 'text-fg' : 'text-muted')}>
-              <span className={cn('grid size-4 place-items-center rounded-full transition-colors', rule.ok ? 'bg-success text-white' : 'bg-surface-3 text-subtle')}>
+              <span className={cn('grid size-4 place-items-center rounded-full transition-colors', rule.ok ? 'bg-success text-success-fg' : 'bg-surface-3 text-subtle')}>
                 {rule.ok ? <Check className="size-2.5" strokeWidth={3} aria-hidden /> : <X className="size-2.5" strokeWidth={3} aria-hidden />}
               </span>
               {rule.label}

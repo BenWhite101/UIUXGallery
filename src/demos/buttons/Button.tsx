@@ -25,7 +25,7 @@ const variants = {
   secondary: 'bg-surface text-fg border-border hover:bg-surface-2 hover:border-border-strong data-[force=hover]:bg-surface-2',
   outline: 'bg-transparent text-fg border-border-strong hover:bg-surface-2 data-[force=hover]:bg-surface-2',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-surface-2 data-[force=hover]:bg-surface-2',
-  danger: 'bg-danger text-white border-transparent hover:brightness-110 data-[force=hover]:brightness-110',
+  danger: 'bg-danger text-danger-fg border-transparent hover:brightness-110 data-[force=hover]:brightness-110',
 }
 
 const heights = { sm: 32, md: 40, lg: 48 }

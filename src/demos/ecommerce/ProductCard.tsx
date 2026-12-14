@@ -55,7 +55,7 @@ export default function ProductCard({
         </AnimatePresence>
         <div aria-hidden className="absolute inset-x-[22%] top-[28%] bottom-[22%] rounded-b-[40%] rounded-t-lg bg-white/25 shadow-[inset_0_-12px_30px_rgb(0_0_0/0.15)] transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
         {badge !== 'none' && (
-          <span className={cn('absolute top-3 left-3 rounded-full px-2 py-0.5 text-2xs font-semibold', badge === 'sale' ? 'bg-danger text-white' : badge === 'low-stock' ? 'bg-warning-soft text-warning' : 'bg-surface text-fg')}>
+          <span className={cn('absolute top-3 left-3 rounded-full px-2 py-0.5 text-2xs font-semibold', badge === 'sale' ? 'bg-danger text-danger-fg' : badge === 'low-stock' ? 'bg-warning-soft text-warning' : 'bg-surface text-fg')}>
             {badge === 'new' ? 'New' : badge === 'sale' ? 'Sale' : 'Only 3 left'}
           </span>
         )}
@@ -71,7 +71,7 @@ export default function ProductCard({
             className={cn(
               'absolute inset-x-3 bottom-3 flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-medium shadow-md transition-all duration-200',
               'translate-y-0 opacity-100 sm:translate-y-2 sm:opacity-0 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100 sm:group-hover:translate-y-0 sm:group-hover:opacity-100',
-              added ? 'bg-success text-white' : 'bg-fg text-inverse',
+              added ? 'bg-success text-success-fg' : 'bg-fg text-inverse',
             )}
           >
             {added ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}

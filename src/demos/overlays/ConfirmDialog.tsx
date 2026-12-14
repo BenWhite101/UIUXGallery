@@ -23,7 +23,7 @@ export default function ConfirmDialog({ tone = 'danger', requireTyping = true, t
   return (
     <div className="flex flex-col items-center gap-3">
       <AlertDialog.Root onOpenChange={(open) => open && setTyped('')}>
-        <AlertDialog.Trigger className={cn('h-10 rounded-lg px-4 text-sm font-medium shadow-xs', tone === 'danger' ? 'bg-danger text-white hover:brightness-110' : 'border border-border bg-surface hover:bg-surface-2')}>
+        <AlertDialog.Trigger className={cn('h-10 rounded-lg px-4 text-sm font-medium shadow-xs', tone === 'danger' ? 'bg-danger text-danger-fg hover:brightness-110' : 'border border-border bg-surface hover:bg-surface-2')}>
           {tone === 'danger' ? 'Delete project' : 'Archive project'}
         </AlertDialog.Trigger>
         <AlertDialog.Portal>
@@ -51,7 +51,7 @@ export default function ConfirmDialog({ tone = 'danger', requireTyping = true, t
               <AlertDialog.Action
                 disabled={tone === 'danger' && !ready}
                 onClick={() => setResult(tone === 'danger' ? 'Project deleted' : 'Project archived')}
-                className={cn('h-9 rounded-lg px-4 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50', tone === 'danger' ? 'bg-danger text-white' : 'bg-accent text-accent-fg')}
+                className={cn('h-9 rounded-lg px-4 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50', tone === 'danger' ? 'bg-danger text-danger-fg' : 'bg-accent text-accent-fg')}
               >
                 {tone === 'danger' ? 'Delete permanently' : 'Archive'}
               </AlertDialog.Action>

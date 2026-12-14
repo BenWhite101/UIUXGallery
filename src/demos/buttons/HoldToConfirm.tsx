@@ -65,7 +65,7 @@ export default function HoldToConfirm({ label = 'Hold to delete', holdDuration =
         className={cn(
           'relative h-11 w-48 touch-none overflow-hidden rounded-lg border border-border bg-surface text-sm font-medium shadow-xs select-none',
           'transition-transform duration-150 active:scale-[0.98]',
-          done ? 'text-white' : text,
+          done ? (tone === 'danger' ? 'text-danger-fg' : 'text-accent-fg') : text,
         )}
       >
         <motion.span aria-hidden initial={{ scaleX: 0 }} animate={controls} className={cn('absolute inset-0 origin-left', solid, !done && 'opacity-15')} />

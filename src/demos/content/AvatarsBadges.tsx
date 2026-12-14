@@ -65,7 +65,7 @@ export default function AvatarsBadges({ size = 'md', max = 4, shape = 'circle' }
           <span className="inline-flex h-6 items-center rounded-full border border-border px-2 text-xs font-medium text-muted">Draft</span>
           <span className="inline-flex h-6 items-center rounded-full bg-fg px-2 text-xs font-medium text-inverse">Pro</span>
           <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-surface-2 pr-2 pl-0.5 text-xs font-medium">
-            <span className="grid size-5 place-items-center rounded-full bg-danger text-[10px] font-semibold text-white">3</span> Mentions
+            <span className="grid size-5 place-items-center rounded-full bg-danger text-[10px] font-semibold text-danger-fg">3</span> Mentions
           </span>
         </div>
       </div>

@@ -42,7 +42,7 @@ export default function FloatingNav({ showLabels = true, badge = 3 }: FloatingNa
                 <span className="relative">
                   <item.icon className="size-5" aria-hidden />
                   {item.id === 'inbox' && badge > 0 && (
-                    <span className="absolute -top-1.5 -right-2 grid h-4 min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-semibold text-white ring-2 ring-surface">
+                    <span className="absolute -top-1.5 -right-2 grid h-4 min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-semibold text-danger-fg ring-2 ring-surface">
                       {badge}
                       <span className="sr-only"> unread</span>
                     </span>

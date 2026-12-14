@@ -52,7 +52,7 @@ export default function CheckoutFlow({ prefill = true, expressPay = true }: Chec
 
   const header = (section: Section, title: string, summary: string, n: number) => (
     <div className="flex items-center gap-3">
-      <span className={cn('grid size-6 place-items-center rounded-full text-xs font-semibold', done.has(section) ? 'bg-success text-white' : open === section ? 'bg-fg text-inverse' : 'bg-surface-3 text-muted')}>
+      <span className={cn('grid size-6 place-items-center rounded-full text-xs font-semibold', done.has(section) ? 'bg-success text-success-fg' : open === section ? 'bg-fg text-inverse' : 'bg-surface-3 text-muted')}>
         {done.has(section) ? <Check className="size-3.5" aria-hidden /> : n}
       </span>
       <div className="min-w-0 flex-1">
@@ -70,7 +70,7 @@ export default function CheckoutFlow({ prefill = true, expressPay = true }: Chec
   if (placed) {
     return (
       <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 text-center" role="status">
-        <motion.span initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 14 }} className="mx-auto grid size-14 place-items-center rounded-full bg-success text-white">
+        <motion.span initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 14 }} className="mx-auto grid size-14 place-items-center rounded-full bg-success text-success-fg">
           <Check className="size-7" aria-hidden />
         </motion.span>
         <h3 className="mt-4 text-lg font-semibold">Order confirmed</h3>

@@ -56,8 +56,8 @@ export default function LoadingButton({ label = 'Save changes', delay = 1400, ou
         transition={{ type: 'spring', duration: 0.4, bounce: 0.15 }}
         className={cn(
           'inline-flex h-10 items-center justify-center gap-2 overflow-hidden rounded-lg px-4 text-sm font-medium shadow-sm transition-colors duration-200',
-          current === 'success' && 'bg-success text-white',
-          current === 'error' && 'bg-danger text-white',
+          current === 'success' && 'bg-success text-success-fg',
+          current === 'error' && 'bg-danger text-danger-fg',
           (current === 'idle' || current === 'loading') && 'bg-accent text-accent-fg hover:bg-accent-hover',
           current === 'loading' && 'cursor-progress',
         )}

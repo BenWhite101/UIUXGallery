@@ -52,10 +52,12 @@
   --canvas-dot: #dcdad4;
 
   --success: #13795b;
+  --success-fg: #ffffff;
   --success-soft: #e3f4ec;
   --warning: #9a5b00;
   --warning-soft: #fbf0d9;
   --danger: #c4302b;
+  --danger-fg: #ffffff;
   --danger-soft: #fbe7e5;
   --info: #2556c9;
   --info-soft: #e5ecfb;
@@ -91,10 +93,12 @@
   --canvas-dot: #24242a;
 
   --success: #3ccb9f;
+  --success-fg: #0c0c0e;
   --success-soft: #0f2a22;
   --warning: #f1b44c;
   --warning-soft: #2c2210;
   --danger: #ff7b72;
+  --danger-fg: #0c0c0e;
   --danger-soft: #331716;
   --info: #7c9bff;
   --info-soft: #161d33;
