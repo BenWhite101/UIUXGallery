@@ -245,7 +245,7 @@ function ComponentDetail({ entry }: { entry: AnyComponentEntry }) {
               Component source
             </h2>
             <p className="mb-3 text-sm text-muted">
-              React + TypeScript. Styled with Tailwind utilities that resolve to Atlas design tokens, so it adapts to light, dark and accent themes.
+              React + TypeScript. Styled with Tailwind utilities that resolve to Benjo UI design tokens, so it adapts to light, dark and accent themes.
             </p>
             <Suspense fallback={<Skeleton className="h-96 rounded-lg" />}>
               <SourceCode entry={entry} />

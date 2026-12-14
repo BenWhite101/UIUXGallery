@@ -161,7 +161,7 @@ export default function FoundationsPage() {
       <PageHeader
         eyebrow="Design system"
         title="Design foundations"
-        description="The principles and tokens every Atlas component is built on. Values below are read live from CSS custom properties, so switch theme or accent and watch them update."
+        description="The principles and tokens every Benjo UI component is built on. Values below are read live from CSS custom properties, so switch theme or accent and watch them update."
       />
       <div className="grid gap-10 xl:grid-cols-[200px_minmax(0,1fr)]">
         {isXl && (

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { readStorage, writeStorage } from '@/lib/storage'
+import { readStorage, storageKey, writeStorage } from '@/lib/storage'
 
 type SetValue<T> = (value: T | ((previous: T) => T)) => void
 
@@ -16,7 +16,7 @@ export function useLocalStorage<T>(key: string, initial: T): [T, SetValue<T>] {
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === `atlas:${key}` && event.newValue !== null) {
+      if (event.key === storageKey(key) && event.newValue !== null) {
         try {
           setValue(JSON.parse(event.newValue) as T)
         } catch {

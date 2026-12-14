@@ -22,7 +22,7 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { label: 'Overview', to: '/', icon: LayoutDashboard, description: 'Start here: featured, new and popular' },
   { label: 'All Components', to: '/components', icon: Blocks, description: 'Browse, filter and sort the full gallery' },
-  { label: 'Recently Added', to: '/recent', icon: Clock, description: 'The newest additions to Atlas' },
+  { label: 'Recently Added', to: '/recent', icon: Clock, description: 'The newest additions to Benjo UI' },
   { label: 'Featured', to: '/featured', icon: Star, description: 'Editor’s picks worth studying closely' },
   { label: 'Collections', to: '/collections', icon: Library, description: 'Curated sets organised around a theme' },
   { label: 'Favourites', to: '/favourites', icon: Heart, description: 'Components you have saved' },
@@ -35,7 +35,7 @@ export const toolNav: NavItem[] = [
 ]
 
 export const site = {
-  name: 'Atlas',
+  name: 'Benjo UI',
   tagline: 'An interactive encyclopaedia of interface design',
   repository: 'https://github.com/BenWhite101/UIUXGallery',
 }

@@ -115,7 +115,7 @@ export default function SignupFlow({ includeInvite = true, showProgress = true }
                 Welcome, {data.name.split(' ')[0] || 'friend'}
               </h3>
               <p className="mt-1 text-sm text-muted">
-                <span className="font-medium text-fg">{slug || 'your-workspace'}.atlas.app</span> is ready.
+                <span className="font-medium text-fg">{slug || 'your-workspace'}.benjo.app</span> is ready.
                 {data.invites.trim() && ' Invites are on their way.'}
               </p>
               <button type="button" className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-accent-fg">
@@ -141,7 +141,7 @@ export default function SignupFlow({ includeInvite = true, showProgress = true }
                   <>
                     {field('workspace', 'Workspace name', 'text', 'organization')}
                     <p className="-mt-2 text-xs text-muted">
-                      URL: <span className="font-mono text-fg">{slug || 'your-team'}.atlas.app</span>
+                      URL: <span className="font-mono text-fg">{slug || 'your-team'}.benjo.app</span>
                     </p>
                   </>
                 )}

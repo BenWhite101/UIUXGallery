@@ -48,7 +48,7 @@ export const formEntries = [
       'Don’t show errors while someone is still typing their first attempt; validate on blur, then live.',
       'Write errors that explain how to fix the problem, not just that it exists.',
       'Keep helper text and errors in the same slot so the layout doesn’t jump.',
-      'Try “taken” addresses: hello@atlas.design shows a server-side error with a next step.',
+      'Try “taken” addresses: hello@benjo.design shows a server-side error with a next step.',
     ],
     accessibility: {
       notes: ['Visible <label> bound with htmlFor.', 'aria-invalid on error and aria-describedby links the message.', 'Messages are in a polite live region.', 'Errors use icon + text, not just red.'],

@@ -14,10 +14,10 @@ export interface ConfirmDialogProps {
  * A destructive confirmation that names the consequence. Focus starts on Cancel,
  * and for high-stakes deletions the user types the name to enable the action.
  */
-export default function ConfirmDialog({ tone = 'danger', requireTyping = true, title = 'Delete “Atlas redesign”?' }: ConfirmDialogProps) {
+export default function ConfirmDialog({ tone = 'danger', requireTyping = true, title = 'Delete “Orbit redesign”?' }: ConfirmDialogProps) {
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<string | null>(null)
-  const name = 'atlas-redesign'
+  const name = 'orbit-redesign'
   const ready = !requireTyping || typed === name
 
   return (
@@ -34,7 +34,7 @@ export default function ConfirmDialog({ tone = 'danger', requireTyping = true, t
                 <TriangleAlert className="size-5" aria-hidden />
               </span>
               <div className="min-w-0">
-                <AlertDialog.Title className="text-base font-semibold">{tone === 'danger' ? title : 'Archive “Atlas redesign”?'}</AlertDialog.Title>
+                <AlertDialog.Title className="text-base font-semibold">{tone === 'danger' ? title : 'Archive “Orbit redesign”?'}</AlertDialog.Title>
                 <AlertDialog.Description className="mt-1.5 text-sm text-muted">
                   {tone === 'danger' ? 'This permanently deletes 48 files, 12 prototypes and all comments. Collaborators lose access immediately. This can’t be undone.' : 'Archived projects are read-only and hidden from the dashboard. You can restore them at any time.'}
                 </AlertDialog.Description>

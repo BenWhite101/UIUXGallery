@@ -194,7 +194,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           className="fixed top-[12vh] left-1/2 z-50 flex max-h-[min(560px,76vh)] w-[calc(100vw-2rem)] max-w-[620px] -translate-x-1/2 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-xl data-[state=open]:animate-[popover-in_180ms_var(--ease-out)]"
         >
           <VisuallyHidden.Root>
-            <Dialog.Title>Search Atlas</Dialog.Title>
+            <Dialog.Title>Search Benjo UI</Dialog.Title>
           </VisuallyHidden.Root>
           <div className="flex items-center gap-3 border-b border-border px-4">
             <Search className="size-4 shrink-0 text-subtle" aria-hidden />

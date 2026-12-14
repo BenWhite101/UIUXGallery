@@ -22,7 +22,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
           <div className="flex items-start justify-between">
             <div>
               <Dialog.Title className="text-base font-semibold">Keyboard shortcuts</Dialog.Title>
-              <Dialog.Description className="mt-0.5 text-sm text-muted">Move around Atlas without the mouse.</Dialog.Description>
+              <Dialog.Description className="mt-0.5 text-sm text-muted">Move around Benjo UI without the mouse.</Dialog.Description>
             </div>
             <Dialog.Close className="-mt-1 -mr-1 grid size-8 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-fg" aria-label="Close">
               <X className="size-4" aria-hidden />

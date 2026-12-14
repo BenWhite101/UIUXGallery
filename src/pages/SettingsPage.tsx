@@ -53,7 +53,7 @@ export default function SettingsPage() {
     <Page className="max-w-5xl">
       <PageHeader title="Settings" description="Preferences are saved in this browser and apply instantly." />
 
-      <Section title="Appearance" description="How Atlas looks. Previews can still be switched independently.">
+      <Section title="Appearance" description="How Benjo UI looks. Previews can still be switched independently.">
         <Row label="Theme" description="System follows your operating system setting.">
           <SegmentedControl<ThemePreference>
             label="Theme"
@@ -155,7 +155,7 @@ export default function SettingsPage() {
         </Row>
         <Row label="Reset everything" description="Restores default preferences and removes all saved data.">
           <ConfirmDialog
-            title="Reset Atlas?"
+            title="Reset Benjo UI?"
             description="This restores default preferences and removes your favourites and history from this browser. It can’t be undone."
             confirmLabel="Reset everything"
             onConfirm={() => {
@@ -163,11 +163,11 @@ export default function SettingsPage() {
               resetPreferences()
               clearFavourites()
               clearRecent()
-              notify('Atlas has been reset')
+              notify('Benjo UI has been reset')
             }}
             trigger={
               <Button size="sm" variant="danger">
-                Reset Atlas
+                Reset Benjo UI
               </Button>
             }
           />

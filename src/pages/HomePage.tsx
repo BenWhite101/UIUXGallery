@@ -67,7 +67,7 @@ export default function HomePage() {
             Interface design, <span className="text-subtle">explained by doing.</span>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-muted text-pretty">
-            Atlas is a working encyclopaedia of modern UI. Every component is live: poke it, resize it, theme it, then take the code.
+            Benjo UI is a working encyclopaedia of modern UI. Every component is live: poke it, resize it, theme it, then take the code.
           </p>
           <form onSubmit={onSearch} role="search" className="mt-7 max-w-lg">
             <div className="relative">

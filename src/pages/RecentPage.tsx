@@ -28,7 +28,7 @@ export default function RecentPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="What’s new" title="Recently added" description="The newest components and patterns in Atlas, plus what you’ve looked at lately." />
+      <PageHeader eyebrow="What’s new" title="Recently added" description="The newest components and patterns in Benjo UI, plus what you’ve looked at lately." />
 
       {viewed.length > 0 && (
         <section aria-labelledby="viewed-heading" className="mb-12">
