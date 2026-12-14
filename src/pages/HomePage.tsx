@@ -142,9 +142,9 @@ export default function HomePage() {
         <h2 id="categories-heading" className="sr-only">
           Categories
         </h2>
-        <ul className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
-            <li key={category.id} className="border-b border-border">
+            <li key={category.id} className="min-w-0 border-b border-border">
               <Link to={`/components?category=${category.id}`} className="group flex items-center gap-3.5 py-3.5">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-muted shadow-xs transition-colors group-hover:border-accent/40 group-hover:text-accent-text">
                   <category.icon className="size-4" aria-hidden />
