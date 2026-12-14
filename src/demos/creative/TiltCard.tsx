@@ -46,7 +46,7 @@ export default function TiltCard({ maxTilt = 10, glare = true, depth = 40 }: Til
         {glare && <motion.div className="pointer-events-none absolute inset-0 rounded-2xl" style={{ background: spotlight }} aria-hidden />}
         <div style={{ transform: `translateZ(${depth}px)` }} className="relative flex h-full flex-col">
           <div className="flex items-center justify-between">
-            <span className="text-xs tracking-[0.2em] text-white/60 uppercase">Atlas Pass</span>
+            <span className="text-xs tracking-[0.2em] text-white/60 uppercase">Benjo Pass</span>
             <Sparkles className="size-4 text-white/80" aria-hidden />
           </div>
           <p className="mt-auto font-mono text-lg tracking-[0.15em]">4821 •••• •••• 0937</p>

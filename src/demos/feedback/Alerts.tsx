@@ -13,7 +13,7 @@ export interface AlertsProps {
 
 const config: Record<Tone, { icon: LucideIcon; title: string; body: string; text: string; soft: string; border: string; bar: string }> = {
   info: { icon: Info, title: 'Scheduled maintenance', body: 'Sync will pause on Sunday 02:00–02:30 GMT.', text: 'text-info', soft: 'bg-info-soft', border: 'border-info/30', bar: 'bg-info' },
-  success: { icon: CircleCheck, title: 'Domain verified', body: 'atlas.design is now connected and secured.', text: 'text-success', soft: 'bg-success-soft', border: 'border-success/30', bar: 'bg-success' },
+  success: { icon: CircleCheck, title: 'Domain verified', body: 'benjo.design is now connected and secured.', text: 'text-success', soft: 'bg-success-soft', border: 'border-success/30', bar: 'bg-success' },
   warning: { icon: TriangleAlert, title: 'Storage almost full', body: 'You’ve used 92% of 50 GB. Older versions may be removed.', text: 'text-warning', soft: 'bg-warning-soft', border: 'border-warning/30', bar: 'bg-warning' },
   danger: { icon: CircleAlert, title: 'Payment failed', body: 'We couldn’t charge Visa •• 4242. Update it to avoid interruption.', text: 'text-danger', soft: 'bg-danger-soft', border: 'border-danger/30', bar: 'bg-danger' },
 }

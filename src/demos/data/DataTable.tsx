@@ -24,7 +24,7 @@ const rows: Row[] = [
   { id: 'INV-2039', customer: 'Okafor & Sons', email: 'accounts@okafor.uk', amount: 860, status: 'Overdue', date: '2026-11-28' },
   { id: 'INV-2038', customer: 'Fjord Analytics', email: 'billing@fjord.ai', amount: 12400, status: 'Paid', date: '2026-11-24' },
   { id: 'INV-2037', customer: 'Maple Health', email: 'ap@maplehealth.ca', amount: 2350, status: 'Refunded', date: '2026-11-19' },
-  { id: 'INV-2036', customer: 'Atlas Coffee', email: 'team@atlas.coffee', amount: 640, status: 'Paid', date: '2026-11-15' },
+  { id: 'INV-2036', customer: 'Arbor Coffee', email: 'team@arbor.coffee', amount: 640, status: 'Paid', date: '2026-11-15' },
   { id: 'INV-2035', customer: 'Kestrel Labs', email: 'ops@kestrel.dev', amount: 3100, status: 'Pending', date: '2026-11-10' },
 ]
 

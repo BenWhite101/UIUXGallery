@@ -16,7 +16,7 @@ export interface TextFieldProps {
 }
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const taken = ['hello@atlas.design', 'admin@atlas.design']
+const taken = ['hello@benjo.design', 'admin@benjo.design']
 
 /**
  * Email field with inline validation that waits until you have finished

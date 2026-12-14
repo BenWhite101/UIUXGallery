@@ -1,6 +1,6 @@
-# Atlas — an interactive UI/UX gallery
+# Benjo UI — an interactive UI/UX gallery
 
-Atlas is a gallery and playground of production-minded interface components and UX
+Benjo UI is a gallery and playground of production-minded interface components and UX
 patterns. Every entry is a live, working component: you can filter and search the
 library, open a component to see its variants, states, source, usage notes and
 accessibility guidance, and tune supported components in the Interactive Playground.
@@ -45,9 +45,9 @@ quiet borders.
 | Motion | Motion (`motion/react`) |
 | Primitives | Radix UI (`radix-ui`) for dialogs, tabs, menus, tooltips, switches |
 | Icons | Lucide |
-| Persistence | `localStorage` (keys are prefixed `atlas:`) |
+| Persistence | `localStorage` (keys are prefixed `benjo:`) |
 
-The brief mentioned "React/Next.js". Atlas is a fully client-side app with no server
+The brief mentioned "React/Next.js". Benjo UI is a fully client-side app with no server
 data, so it uses Vite with React Router instead of Next.js. That keeps the
 dependency list short and the dev server fast. The registry and pages have no
 Vite-specific coupling other than the `?raw` source imports, so moving to Next.js
@@ -154,7 +154,7 @@ theme is a data attribute, and previews can set their own.
 `data-accent` and `data-motion` on `<html>`. A small inline script in `index.html`
 applies the saved theme before first paint to avoid a flash. `LibraryProvider` owns
 favourites and recently viewed components. All persisted state goes through
-`useLocalStorage`, under keys prefixed `atlas:`.
+`useLocalStorage`, under keys prefixed `benjo:`.
 
 ## Adding a component
 

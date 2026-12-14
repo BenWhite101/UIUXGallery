@@ -12,7 +12,7 @@ const item = 'flex h-8 cursor-default items-center gap-2.5 rounded-md px-2 text-
 
 /** An account menu with a header, grouped items, a radio group for workspaces and a toggle. */
 export default function DropdownMenu({ align = 'end', showHeader = true }: DropdownMenuProps) {
-  const [workspace, setWorkspace] = useState('atlas')
+  const [workspace, setWorkspace] = useState('benjo')
   const [compact, setCompact] = useState(false)
   return (
     <RadixDropdown.Root>
@@ -32,7 +32,7 @@ export default function DropdownMenu({ align = 'end', showHeader = true }: Dropd
           <RadixDropdown.Separator className="my-1 h-px bg-border" />
           <RadixDropdown.Label className="px-2 pt-1 pb-0.5 text-2xs font-medium tracking-wide text-subtle uppercase">Workspace</RadixDropdown.Label>
           <RadixDropdown.RadioGroup value={workspace} onValueChange={setWorkspace}>
-            {[['atlas', 'Atlas'], ['lumen', 'Lumen Studio']].map(([value, label]) => (
+            {[['benjo', 'Benjo'], ['lumen', 'Lumen Studio']].map(([value, label]) => (
               <RadixDropdown.RadioItem key={value} value={value!} className={item}>
                 <span className="grid size-5 place-items-center rounded-md bg-surface-3 text-[10px] font-semibold">{label![0]}</span>
                 {label}

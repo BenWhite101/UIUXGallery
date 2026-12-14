@@ -71,7 +71,7 @@ export default function GalleryPage() {
         description={
           category
             ? category.description
-            : 'Every component in Atlas is live. Filter by category, complexity or how you interact with it.'
+            : 'Every component in Benjo UI is live. Filter by category, complexity or how you interact with it.'
         }
       />
       <div className="sticky top-14 z-10 -mx-4 mb-6 flex flex-col gap-3 border-b border-border bg-bg/95 px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 supports-[backdrop-filter]:bg-bg/85 supports-[backdrop-filter]:backdrop-blur-md">
@@ -114,7 +114,7 @@ export default function GalleryPage() {
         <EmptyState
           icon={SearchX}
           title="Nothing matches those filters"
-          description="Try a broader search, or remove a filter. Atlas searches names, tags, categories and descriptions."
+          description="Try a broader search, or remove a filter. Benjo UI searches names, tags, categories and descriptions."
           action={
             <Button onClick={clearAll} variant="secondary">
               Reset filters

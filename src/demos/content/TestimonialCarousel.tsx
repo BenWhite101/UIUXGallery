@@ -10,7 +10,7 @@ export interface TestimonialCarouselProps {
 }
 
 const quotes = [
-  { body: 'We replaced three tools with Atlas and our design reviews went from a week to an afternoon.', name: 'Amara Osei', role: 'Head of Design, Lumen', initials: 'AO' },
+  { body: 'We replaced three tools with Benjo UI and our design reviews went from a week to an afternoon.', name: 'Amara Osei', role: 'Head of Design, Lumen', initials: 'AO' },
   { body: 'The accessibility notes alone saved us an audit cycle. It’s now the first tab every new hire opens.', name: 'Tomás Herrera', role: 'Front-end Lead, Kestrel', initials: 'TH' },
   { body: 'Finally, components that show the error and empty states, not just the happy path.', name: 'Lena Fischer', role: 'Product Designer, Fjord', initials: 'LF' },
 ]

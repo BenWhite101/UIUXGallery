@@ -9,7 +9,7 @@ export interface BreadcrumbsProps {
   showHomeIcon?: boolean
 }
 
-const trail = ['Home', 'Workspace', 'Projects', 'Atlas redesign', 'Research', 'Interview notes']
+const trail = ['Home', 'Workspace', 'Projects', 'Orbit redesign', 'Research', 'Interview notes']
 
 /**
  * Breadcrumbs that collapse the middle of long trails into a menu, keeping the

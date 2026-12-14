@@ -18,7 +18,7 @@ export const overlayEntries = [
     popularity: 80,
     load: () => import('@/demos/overlays/ConfirmDialog'),
     source: () => import('@/demos/overlays/ConfirmDialog?raw'),
-    defaultProps: { tone: 'danger', requireTyping: true, title: 'Delete “Atlas redesign”?' },
+    defaultProps: { tone: 'danger', requireTyping: true, title: 'Delete “Orbit redesign”?' },
     controls: [
       { key: 'tone', label: 'Tone', type: 'select', options: ['danger', 'neutral'] },
       { key: 'requireTyping', label: 'Type to confirm', type: 'boolean' },
