@@ -1,0 +1,121 @@
+import { defineComponent } from '@/registry/define'
+import type { ConfirmDialogProps } from '@/demos/overlays/ConfirmDialog'
+import type { BottomSheetProps } from '@/demos/overlays/BottomSheet'
+import type { ContextMenuProps } from '@/demos/overlays/ContextMenu'
+import type { DropdownMenuProps } from '@/demos/overlays/DropdownMenu'
+
+export const overlayEntries = [
+  defineComponent<ConfirmDialogProps>({
+    id: 'confirm-dialog',
+    name: 'Confirmation Dialog',
+    componentName: 'ConfirmDialog',
+    description: 'A destructive confirmation that names the consequence and asks for typed confirmation on high-stakes actions.',
+    category: 'overlays',
+    tags: ['modal', 'dialog', 'confirm', 'destructive', 'alert dialog'],
+    complexity: 'intermediate',
+    interactions: ['click', 'keyboard', 'input'],
+    addedAt: '2026-11-06',
+    popularity: 80,
+    load: () => import('@/demos/overlays/ConfirmDialog'),
+    source: () => import('@/demos/overlays/ConfirmDialog?raw'),
+    defaultProps: { tone: 'danger', requireTyping: true, title: 'Delete “Atlas redesign”?' },
+    controls: [
+      { key: 'tone', label: 'Tone', type: 'select', options: ['danger', 'neutral'] },
+      { key: 'requireTyping', label: 'Type to confirm', type: 'boolean' },
+      { key: 'title', label: 'Title', type: 'text' },
+    ],
+    usage: [{ title: 'Basic', code: `<ConfirmDialog tone="danger" requireTyping onConfirm={deleteProject} />` }],
+    bestPractices: ['Say exactly what will be lost.', 'Label the action with the verb (“Delete permanently”), never “OK”.', 'Reserve typed confirmation for irreversible, high-impact actions.'],
+    accessibility: {
+      notes: ['Radix AlertDialog: role="alertdialog", focus trapped, initial focus on Cancel.', 'Title and description are wired via aria-labelledby/aria-describedby.', 'Clicking the scrim does not dismiss, to prevent accidental loss.'],
+      keyboard: [{ keys: 'Tab', action: 'Cycle within the dialog' }, { keys: 'Esc', action: 'Cancel' }],
+      aria: ['role="alertdialog"', 'aria-modal', 'aria-describedby'],
+    },
+    related: ['hold-to-confirm', 'bottom-sheet'],
+  }),
+
+  defineComponent<BottomSheetProps>({
+    id: 'bottom-sheet',
+    name: 'Bottom Sheet',
+    componentName: 'BottomSheet',
+    description: 'A mobile share sheet that drags down to dismiss with velocity-aware release.',
+    category: 'overlays',
+    tags: ['sheet', 'mobile', 'drawer', 'gesture', 'share'],
+    complexity: 'advanced',
+    interactions: ['drag', 'gesture', 'click'],
+    addedAt: '2026-12-07',
+    popularity: 79,
+    load: () => import('@/demos/overlays/BottomSheet'),
+    source: () => import('@/demos/overlays/BottomSheet?raw'),
+    defaultProps: { threshold: 120, showHandle: true },
+    controls: [
+      { key: 'threshold', label: 'Dismiss distance', type: 'range', min: 40, max: 300, step: 10, unit: 'px' },
+      { key: 'showHandle', label: 'Grab handle', type: 'boolean' },
+    ],
+    usage: [{ title: 'Basic', code: `<BottomSheet threshold={120}>…</BottomSheet>` }],
+    bestPractices: ['Dismiss on a fast flick even if the distance is short.', 'Resist upward drags so the sheet feels anchored.', 'Always provide a visible Close.'],
+    accessibility: {
+      notes: ['Radix Dialog handles focus trap, Esc and focus return.', 'Dragging is optional: Close button, Esc and scrim also dismiss (WCAG 2.5.7).'],
+      keyboard: [{ keys: 'Esc', action: 'Close the sheet' }],
+      aria: ['role="dialog"', 'aria-modal'],
+    },
+    related: ['basket-drawer', 'confirm-dialog'],
+  }),
+
+  defineComponent<ContextMenuProps>({
+    id: 'context-menu',
+    name: 'Context Menu',
+    componentName: 'ContextMenu',
+    description: 'A right-click and long-press menu with shortcuts, a submenu, a checkable item and a destructive action.',
+    category: 'overlays',
+    tags: ['context menu', 'right click', 'menu', 'submenu', 'radix'],
+    complexity: 'intermediate',
+    interactions: ['click', 'keyboard', 'gesture'],
+    addedAt: '2026-10-13',
+    popularity: 63,
+    load: () => import('@/demos/overlays/ContextMenu'),
+    source: () => import('@/demos/overlays/ContextMenu?raw'),
+    defaultProps: { showShortcuts: true, showIcons: true },
+    controls: [
+      { key: 'showShortcuts', label: 'Shortcuts', type: 'boolean' },
+      { key: 'showIcons', label: 'Icons', type: 'boolean' },
+    ],
+    preview: { cardScale: 0.8 },
+    usage: [{ title: 'Basic', code: `<ContextMenu.Root>\n  <ContextMenu.Trigger>…</ContextMenu.Trigger>\n  <ContextMenu.Content>…</ContextMenu.Content>\n</ContextMenu.Root>` }],
+    bestPractices: ['Context menus are shortcuts; every action must also exist elsewhere in the UI.', 'Explain disabled items (“no permission”).', 'Separate destructive actions at the bottom.'],
+    accessibility: {
+      notes: ['Opens with Shift+F10 or the Menu key, as well as right-click and long-press.', 'Full menu semantics with roving focus and typeahead.'],
+      keyboard: [{ keys: 'Shift + F10', action: 'Open the menu' }, { keys: '↑ ↓', action: 'Move' }, { keys: '→ / ←', action: 'Open / close submenu' }, { keys: 'Esc', action: 'Close' }],
+      aria: ['role="menu"', 'role="menuitemcheckbox"', 'aria-haspopup'],
+    },
+    related: ['dropdown-menu'],
+  }),
+
+  defineComponent<DropdownMenuProps>({
+    id: 'dropdown-menu',
+    name: 'Account Dropdown',
+    componentName: 'DropdownMenu',
+    description: 'An account menu with identity header, workspace switcher (radio items) and an inline toggle.',
+    category: 'overlays',
+    tags: ['dropdown', 'menu', 'account', 'workspace switcher', 'radix'],
+    complexity: 'intermediate',
+    interactions: ['click', 'keyboard'],
+    addedAt: '2026-09-06',
+    popularity: 72,
+    load: () => import('@/demos/overlays/DropdownMenu'),
+    source: () => import('@/demos/overlays/DropdownMenu?raw'),
+    defaultProps: { align: 'end', showHeader: true },
+    controls: [
+      { key: 'align', label: 'Align', type: 'select', options: ['start', 'center', 'end'] },
+      { key: 'showHeader', label: 'Identity header', type: 'boolean' },
+    ],
+    usage: [{ title: 'Basic', code: `<DropdownMenu align="end" />` }],
+    bestPractices: ['Show who is signed in at the top.', 'Keep toggles open the menu on selection so state change is visible.'],
+    accessibility: {
+      notes: ['Radix DropdownMenu with radio and checkbox items exposes checked state.', 'Focus returns to the trigger on close.'],
+      keyboard: [{ keys: 'Enter / ↓', action: 'Open' }, { keys: '↑ ↓', action: 'Move' }, { keys: 'Esc', action: 'Close' }],
+      aria: ['role="menu"', 'role="menuitemradio"', 'aria-checked'],
+    },
+    related: ['context-menu', 'split-button'],
+  }),
+]
