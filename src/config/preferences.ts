@@ -29,7 +29,7 @@ export const defaultPreferences: Preferences = {
 }
 
 export const accents: { id: AccentName; name: string; swatch: string }[] = [
-  { id: 'ember', name: 'Ember', swatch: '#d84f22' },
+  { id: 'ember', name: 'Ember', swatch: '#f25c1f' },
   { id: 'cobalt', name: 'Cobalt', swatch: '#2b54e0' },
   { id: 'jade', name: 'Jade', swatch: '#0f7a5f' },
   { id: 'violet', name: 'Violet', swatch: '#6a42e0' },

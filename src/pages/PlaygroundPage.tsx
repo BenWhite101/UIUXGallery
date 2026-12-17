@@ -37,7 +37,7 @@ const fonts: Record<ThemeOverrides['font'], { label: string; stack: string }> = 
   mono: { label: 'Mono', stack: "'Geist Mono Variable', ui-monospace, monospace" },
 }
 
-const accentSwatches = ['#c9441a', '#2b54e0', '#0f7a5f', '#6a42e0', '#d61f69', '#17171a']
+const accentSwatches = ['#f25c1f', '#2b54e0', '#0f7a5f', '#6a42e0', '#d61f69', '#17171a']
 const radiusBase = { '--radius-xs': 4, '--radius-sm': 6, '--radius-md': 8, '--radius-lg': 12, '--radius-xl': 16, '--radius-2xl': 22 }
 
 /** Token overrides applied to the preview scope; components restyle because they only use tokens. */
@@ -190,7 +190,7 @@ export default function PlaygroundPage() {
                   <input
                     id="pg-accent"
                     type="color"
-                    value={theme.accent ?? '#c9441a'}
+                    value={theme.accent ?? '#f25c1f'}
                     onChange={(event) => setTheme({ ...theme, accent: event.target.value })}
                     className="h-8 w-10 cursor-pointer rounded-md border border-border bg-surface p-0.5"
                   />

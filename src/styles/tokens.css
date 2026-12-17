@@ -69,9 +69,9 @@
   --shadow-xl: 0 24px 64px -16px rgb(20 20 18 / 0.22), 0 8px 16px -8px rgb(20 20 18 / 0.08);
 
   /* Accent: Ember (default) */
-  --accent: #c9441a;
-  --accent-hover: #b23a14;
-  --accent-fg: #ffffff;
+  --accent: #f25c1f;
+  --accent-hover: #e2521a;
+  --accent-fg: #17171a;
   --accent-soft: #fbe9e2;
   --accent-text: #b23a14;
   --ring: #e0663e;
