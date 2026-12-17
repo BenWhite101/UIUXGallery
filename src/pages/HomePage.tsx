@@ -61,13 +61,13 @@ export default function HomePage() {
       <section className="grid items-center gap-10 pt-2 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-6 lg:pb-20">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
           <Badge tone="accent" className="mb-5">
-            {registry.length} live components · {counts.patterns ?? 0} UX journeys
+            {registry.length} live components && {counts.patterns ?? 0} UX journeys
           </Badge>
           <h1 className="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
             Interface design, <span className="text-subtle">explained by doing.</span>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-muted text-pretty">
-            Benjo UI is a working encyclopaedia of modern UI. Every component is live: poke it, resize it, theme it, then take the code.
+            Benjo UI is a working encyclopaedia of modern UI. Every component is live and can be used in your next project.
           </p>
           <form onSubmit={onSearch} role="search" className="mt-7 max-w-lg">
             <div className="relative">
